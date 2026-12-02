@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f6fb"><meta name="description" content="Organiza tus pendientes, estudia a tu ritmo y lleva tu progreso contigo.">
+<title>Organiza · Tu día, en orden</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icons/icon-192.png"><link rel="apple-touch-icon" href="./icons/icon-192.png"><link rel="stylesheet" href="./styles.css">
+<script src="./app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="./" aria-label="Organiza, inicio"><span class="brand-icon">✓</span><span>organiza<span class="brand-dot">.</span><small>Tu día, en orden.</small></span></a>
+<div class="nav-label">ESPACIO DE TRABAJO</div>
+<nav aria-label="Filtros principales" class="nav">
+<button class="nav-item active" data-filter="all" aria-pressed="true"><span class="nav-icon">▦</span> Todas las tareas <span class="nav-count" id="nav-all">0</span></button>
+<button class="nav-item" data-filter="today" aria-pressed="false"><span class="nav-icon">◷</span> Para hoy <span class="nav-count" id="nav-today">0</span></button>
+<button class="nav-item" data-filter="pending" aria-pressed="false"><span class="nav-icon">○</span> Pendientes <span class="nav-count" id="nav-pending">0</span></button>
+<button class="nav-item" data-filter="done" aria-pressed="false"><span class="nav-icon">✓</span> Completadas <span class="nav-count" id="nav-done">0</span></button>
+</nav>
+<div class="sidebar-bottom"><div class="offline-card"><span class="offline-symbol">↯</span><strong>Siempre contigo</strong><p>Consulta y edita tus tareas incluso sin conexión, después de la primera visita.</p><button class="install-btn" id="installBtn">Instalar aplicación <span>↓</span></button></div><div class="connection"><span id="connectionDot" class="connection-dot"></span><span id="connectionText" role="status">En línea</span></div></div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="mobile-brand"><span class="brand-icon">✓</span> organiza<span class="brand-dot">.</span></div><div class="date-label" id="dateLabel"></div><button class="primary top-add" id="addBtn"><span>＋</span> Nueva tarea</button></header>
+<section class="hero"><div class="hero-copy"><div class="eyebrow"><span></span> TU ESPACIO PERSONAL</div><h1>Haz espacio para<br>lo <em>importante.</em></h1><p>Un pequeño paso hoy hace una gran diferencia mañana. Organiza tus pendientes y avanza a tu ritmo.</p></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-1"></div><div class="orbit orbit-2"></div><div class="paper"><div class="paper-head"><i></i><i></i><i></i></div><div class="paper-line"><b>✓</b><span></span></div><div class="paper-line"><b>✓</b><span></span></div><div class="paper-line"><b class="empty-check"></b><span></span></div></div><div class="spark">✦</div><div class="floating-check">✓</div></div></section>
+<section class="stats" aria-label="Resumen de tareas"><article class="stat"><span class="stat-icon purple">▦</span><div><p>Total de tareas</p><strong id="totalCount">0</strong></div></article><article class="stat"><span class="stat-icon amber">◷</span><div><p>Pendientes</p><strong id="pendingCount">0</strong></div></article><article class="stat"><span class="stat-icon green">✓</span><div><p>Completadas</p><strong id="doneCount">0</strong></div></article><article class="stat progress-stat"><div class="progress-ring" id="progressRing" role="img" aria-label="0 por ciento completado"><span id="progressValue">0%</span></div><div><p>Tu progreso</p><strong class="progress-caption" id="progressCaption">¡Vamos!</strong></div></article></section>
+<section class="task-section"><div class="section-head"><div><h2 id="sectionTitle">Mis tareas</h2><p id="sectionSubtitle">Todo lo que quieres lograr, en un solo lugar.</p></div><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar tareas…" aria-label="Buscar tareas"></label></div>
+<div class="toolbar"><div class="tabs" aria-label="Filtrar categoría"><button class="tab active" data-category="all" aria-pressed="true">Todas</button><button class="tab" data-category="study" aria-pressed="false">Estudio</button><button class="tab" data-category="work" aria-pressed="false">Trabajo</button><button class="tab" data-category="personal" aria-pressed="false">Personal</button></div><select id="sort" aria-label="Ordenar tareas"><option value="new">Más recientes</option><option value="date">Fecha límite</option><option value="priority">Prioridad</option></select></div>
+<div id="taskList" class="task-list" aria-live="polite"></div><div class="list-footer"><span id="resultCount"></span><button id="clearDone" class="text-button" hidden>Eliminar completadas</button></div></section>
+<footer class="footer">Hecho para avanzar, un día a la vez. <span>✦</span> <button id="aboutBtn" class="text-button">Acerca de esta PWA</button><span>·</span><button id="footerInstall" class="text-button">Instalar</button></footer>
+</main>
+</div>
+<dialog id="taskDialog" class="dialog"><form id="taskForm"><div class="dialog-head"><div><div class="eyebrow">ORGANIZA TU DÍA</div><h2 id="dialogTitle">Nueva tarea</h2></div><button class="close" type="button" data-close="taskDialog" aria-label="Cerrar">×</button></div><label>Título <span class="required">*</span><input id="taskTitle" maxlength="90" required placeholder="Ej. Estudiar para el examen"></label><label>Descripción<textarea id="taskDescription" maxlength="400" rows="3" placeholder="Agrega detalles (opcional)"></textarea></label><div class="form-grid"><label>Categoría<select id="taskCategory"><option value="study">Estudio</option><option value="work">Trabajo</option><option value="personal">Personal</option></select></label><label>Prioridad<select id="taskPriority"><option value="low">Baja</option><option value="medium" selected>Media</option><option value="high">Alta</option></select></label></div><label>Fecha límite<input id="taskDate" type="date"></label><div class="dialog-actions"><button type="button" class="secondary" data-close="taskDialog">Cancelar</button><button type="submit" class="primary">Guardar tarea</button></div></form></dialog>
+<dialog id="infoDialog" class="dialog"><div class="dialog-head"><h2 id="infoTitle">Acerca de Organiza</h2><button class="close" type="button" data-close="infoDialog" aria-label="Cerrar">×</button></div><div id="infoBody" class="info-body"></div><div class="dialog-actions"><button class="primary" data-close="infoDialog">Entendido</button></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<noscript>Activa JavaScript para utilizar Organiza.</noscript>
+</body></html>
